@@ -5,6 +5,8 @@ A commercial-grade, high-availability trade execution infrastructure engineered 
 ## 🏗️ System Architecture & Process Flow
 *   **Ingestion Layer:** Engineered a resilient webhook receiver to ingest, parse, and validate real-time JSON payloads from external alerting networks under millisecond constraints.
 *   **Logic & Strategy Engine:** Built a centralized management dashboard to configure multi-target ATM strategies, trail stops, breakeven triggers, and OCO (One-Cancels-the-Other) bracket orders.
+*   **Dashboard-Defined Logic (Server-Side):** Utilizes user-defined parameters configured directly inside the TradeXecutor dashboard to automatically apply ATM (Advanced Trade Management) and OCO (One-Cancels-the-Other) bracket orders upon signal ingestion.
+*   **Dynamic Payload Processing (Client-Side):** Features an advanced JSON parsing engine that scans incoming webhook payloads in real-time. If the trading strategy embeds specific target or protective rules within the message text, the system dynamically reads, maps, and transmits those parameters to the broker API instantly.
 *   **Execution & Multi-Account Routing:** Designed cross-account transaction routing systems, allowing single-signal payloads to synchronously execute across multiple concurrent live, simulated, and proprietary funding accounts.
 *   **Security & Authentication:** Implemented enterprise-grade OAuth 2.0 broker authentication protocols and secure webhook tokens, ensuring client credentials never touch persistent server infrastructure.
 
